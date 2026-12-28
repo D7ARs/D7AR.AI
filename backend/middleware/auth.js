@@ -1,5 +1,13 @@
 import jwt from 'jsonwebtoken';
 
+export function signToken(payload, expiresIn = '7d') {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+  return jwt.sign(payload, secret, { expiresIn });
+}
+
 export function requireAuth(req, res, next) {
   const authHeader = req.headers.authorization || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
